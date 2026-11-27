@@ -53,6 +53,8 @@ def appeal_fields(record: Record, pages: list[str], causes: dict[str, str]) -> N
     for party in record["Odwolujacy"] + record["Zamawiajacy"]:
         normalize_nip(party)
     authorities = record["Zamawiajacy"]
+    if len(authorities) == 1:
+        authorities[0]["prowadzacy_postepowanie"] = None
     leaders = [party for party in authorities if party["prowadzacy_postepowanie"] == 1]
     if len(authorities) > 1 and len(leaders) == 1 and leaders[0]["nip"]:
         blocks = re.split(r"(?m)^[ \t]*\d+[.)][ \t]+", page)[1:]

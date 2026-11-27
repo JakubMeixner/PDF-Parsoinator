@@ -141,9 +141,13 @@ Open the address printed by the server. Choose a PDF, run the analysis, then ins
 
 ### Models used in the pipeline
 
-![Illustrative mean across one LLM and two local OCR networks](docs/assets/three-model-average.png)
+One hosted Mistral Small 3.2 24B model handles classification and field extraction when needed. Scanned pages use local Tesseract with both Polish and English enabled (`pol+eng`).
 
-Mistral Small 3.2 24B handles classification and extraction. Local Tesseract uses Polish (286,609 weights) and English (385,807 weights). The illustration uses example OCR sizes to obtain 8.001B. UZP's archived LLM table gives the single 24B model 12/20. The final model-size rule is unconfirmed.
+![Illustrative arithmetic mean across one LLM and two local OCR networks](docs/assets/three-model-average.png)
+
+The diagram uses example OCR sizes of 1M and 2M, giving **8.001B**. The bundled Polish and English networks contain **286,609** and **385,807** weights, respectively. Using the nominal 24B LLM size gives a three-network mean of approximately **8.000224B**. [Extractor](extractor.py) · [Bundled OCR models](tessdata) · [Mistral model card](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506)
+
+**Judging.** The archived table gives the single 24B LLM **12/20**. Its OCR exception addresses external OCR APIs. UZP allows local OCR and says the model-size formula is under revision. The final score is unconfirmed. [Archived table and OCR exception](https://github.com/Urzad-Zamowien-Publicznych/hacknation-2026/blob/8267576a010bde8809e71fca7b89b1ad7e9b0435/README.md#L181-L213) · [Current judging criteria](https://github.com/Urzad-Zamowien-Publicznych/hacknation-2026/blob/eadffbce531eeac876d0f7e62c1cc6e857b05796/README.md#L178-L189)
 
 ## Measured results
 
