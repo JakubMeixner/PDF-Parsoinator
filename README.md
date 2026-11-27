@@ -13,11 +13,11 @@ Akta-odwolawcze/
 │   ├── odwolanie.json
 │   ├── pelnomocnictwo.json
 │   └── przelew.json
-├── .github/workflows/pages.yml   # Publish the browser parser to GitHub Pages
 ├── scripts/                     # Release and verification commands
 │   ├── check-pages.py
 │   ├── build-pages.sh
 │   ├── pages-vendor.sh
+│   ├── pages-workflow.yml.example # Optional GitHub Actions deployment template
 │   └── check_public.py
 ├── docs/                        # Verification, experiment history and jury guide
 │   ├── assets/
@@ -164,6 +164,10 @@ These are generated demonstration files. The repository ships empty `input/` and
 The default mode is `hybrid`. It reads the PDF on the CPU and uses rules for recognized fields. When it needs model assistance it sends extracted text to the configured API. `--mode rules` runs entirely on the CPU without an API key. `--mode llm` requests model extraction for each document classified as supported. Use `--trace` for the extraction route, OCR page numbers and page references for literal matches on standard error. [Extraction and routing](extractor.py)
 
 Output JSON uses the official Polish field names. A missing value is `null` where the schema permits it. The batch CLI in this checkout writes a zero-byte file for an excluded PDF. The evaluated Azure version writes `{}` at the corresponding path. Batch errors name the affected file on standard error and return a nonzero exit code. UZP requires **150 PDFs within 45 minutes**, CPU-capable execution, and an API with EU/EEA processing for hosted inference. [Current judging specification][spec] · [45-minute limit][time] · [Scaleway deployment region][provider] · [Model card][model]
+
+### Publishing updates
+
+The website is published from the `gh-pages` branch. Rebuild it with `bash scripts/build-pages.sh <new-output-directory>` and publish that directory to the `gh-pages` branch. An optional GitHub Actions workflow is provided in `scripts/pages-workflow.yml.example`; enabling it requires workflow permissions and GitHub Pages configured for GitHub Actions.
 
 ### 4. Review a PDF in the browser
 
