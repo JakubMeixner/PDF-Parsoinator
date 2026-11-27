@@ -3,7 +3,7 @@
 ## Project structure
 
 ```text
-Akta-odwolawcze/
+PDF-Parsoinator/
 ├── input/                       # PDF case folders supplied at runtime
 │   └── .gitkeep
 ├── output/                      # Mirrored JSON case folders
@@ -116,8 +116,8 @@ Use Git and Python 3.13. Run the following from the folder where you keep projec
 **Linux or WSL**
 
 ```bash
-git clone https://github.com/JakubMeixner/Akta-odwolawcze.git
-cd Akta-odwolawcze
+git clone https://github.com/JakubMeixner/PDF-Parsoinator.git
+cd PDF-Parsoinator
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
@@ -127,8 +127,8 @@ If Ubuntu has no `python3.13` command and you have `uv`, use `uv venv --python 3
 **Windows PowerShell**
 
 ```powershell
-git clone https://github.com/JakubMeixner/Akta-odwolawcze.git
-cd Akta-odwolawcze
+git clone https://github.com/JakubMeixner/PDF-Parsoinator.git
+cd PDF-Parsoinator
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
@@ -178,7 +178,7 @@ The website is published from the `gh-pages` branch. Rebuild it with `bash scrip
 
 ### 4. Review a PDF in the browser
 
-**[Open the browser parser](https://jakubmeixner.github.io/Akta-odwolawcze/)**. Select **Wypróbuj przykład** to parse a sample transfer for **200.00 PLN**, or choose your own PDF and select **Analizuj**. Compare the source with the JSON, then use **Pobierz JSON** to save it.
+**[Open the browser parser](https://jakubmeixner.github.io/PDF-Parsoinator/)**. Select **Wypróbuj przykład** to parse a sample transfer for **200.00 PLN**, or choose your own PDF and select **Analizuj**. Compare the source with the JSON, then use **Pobierz JSON** to save it.
 
 The Pages edition loads its parser and OCR tools on first use. It reads your PDF on your device, applies the project’s heading and field rules and returns `{}` for unrecognized documents. The hosted-hybrid benchmark below measures the Python application, which also has Mistral assistance and scan-specific corrections. In Chromium, all three native PDFs from public case 01 matched their references. The first public scan of each class was recognized, with field differences in all three results. [Public fixtures][data]
 
