@@ -25,6 +25,7 @@ Akta-odwolawcze/
 │   │   ├── parsoinator.png
 │   │   ├── pdf-browser-review.png
 │   │   ├── pdf-parsoinator-visual-pipeline.png
+│   │   ├── pymupdf.png
 │   │   └── three-model-average.png
 │   ├── browser_rules.py
 │   ├── example-transfer.pdf
@@ -76,6 +77,12 @@ Akta-odwolawcze/
 ![PDF classification, OCR, field extraction and JSON validation](docs/assets/pdf-parsoinator-visual-pipeline.png)
 
 **PDF parsing pipeline.** The parser reads each PDF in a case folder, using local OCR when needed, and classifies it by content. Appeals, powers of attorney, and bank transfer confirmations proceed to field extraction. The same LLM can identify the document type when headings are unclear and resolve fields when extraction rules are insufficient. The parser cleans and validates each supported record, then writes one JSON file per PDF. UZP requires a matching `.json` file containing `{}` for all other document types.
+
+### PDF reading with PyMuPDF
+
+<a href="https://pymupdf.readthedocs.io/en/latest/"><img src="docs/assets/pymupdf.png" alt="PyMuPDF illustration" width="160"></a>
+
+[PyMuPDF](https://pymupdf.readthedocs.io/en/latest/) opens PDF files and extracts their text in the Python pipeline. When a page needs OCR, the project uses PyMuPDF’s Tesseract integration to read it. The browser parser uses the MuPDF JavaScript library.
 
 ### Models used in the pipeline
 
